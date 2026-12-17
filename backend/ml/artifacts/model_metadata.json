@@ -1,0 +1,358 @@
+{
+  "model_key": "hist_gb",
+  "model_name": "HistGradientBoostingRegressor",
+  "training_source": "public_uci_online_retail",
+  "trained_at": "2026-12-13T17:01:29.429426+00:00",
+  "feature_names": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_mean_28",
+    "rolling_std_14",
+    "nonzero_ratio_14",
+    "recent_trend_ratio",
+    "day_of_week",
+    "is_weekend",
+    "is_friday",
+    "day_of_month",
+    "month",
+    "is_month_end",
+    "is_festival_window",
+    "days_to_festival",
+    "branch_dow_mean"
+  ],
+  "shap_verified": true,
+  "shap_explainer_type": "TreeExplainer",
+  "shap_base_value": 19.8459,
+  "shap_max_additivity_error": 0.0,
+  "split_strategy": "Chronological date split (70% train / 15% validation / 15% test, zero random shuffling)",
+  "splits": {
+    "train": {
+      "start_date": "2010-12-17",
+      "end_date": "2011-08-28",
+      "dates": 203,
+      "rows": 19743
+    },
+    "validation": {
+      "start_date": "2011-08-30",
+      "end_date": "2011-10-19",
+      "dates": 44,
+      "rows": 5414
+    },
+    "test": {
+      "start_date": "2011-10-20",
+      "end_date": "2011-12-09",
+      "dates": 44,
+      "rows": 5336
+    }
+  },
+  "selected_test_metrics": {
+    "mae": 20.8578,
+    "rmse": 83.6403,
+    "wape_pct": 87.76,
+    "bias_pct": -17.29,
+    "samples": 5336,
+    "actual_sum": 126815.0,
+    "pred_sum": 104887.09
+  },
+  "baselines": {
+    "baseline_ma7": {
+      "name": "Trailing 7-Day Moving Average",
+      "validation": {
+        "mae": 17.9299,
+        "rmse": 51.2294,
+        "wape_pct": 97.84,
+        "bias_pct": 2.14,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 101339.86
+      },
+      "test": {
+        "mae": 21.9304,
+        "rmse": 81.7568,
+        "wape_pct": 92.28,
+        "bias_pct": -5.51,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 119827.29
+      }
+    },
+    "baseline_ma14": {
+      "name": "Trailing 14-Day Moving Average",
+      "validation": {
+        "mae": 17.4755,
+        "rmse": 49.5213,
+        "wape_pct": 95.36,
+        "bias_pct": 2.27,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 101468.44
+      },
+      "test": {
+        "mae": 20.8927,
+        "rmse": 79.2878,
+        "wape_pct": 87.91,
+        "bias_pct": -7.29,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 117564.14
+      }
+    },
+    "baseline_lag7": {
+      "name": "Seasonal Naive (Same Weekday Last Week)",
+      "validation": {
+        "mae": 21.1452,
+        "rmse": 67.2431,
+        "wape_pct": 115.38,
+        "bias_pct": 3.08,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 102271.34
+      },
+      "test": {
+        "mae": 24.9253,
+        "rmse": 97.9688,
+        "wape_pct": 104.88,
+        "bias_pct": -5.42,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 119947.6
+      }
+    }
+  },
+  "candidates": {
+    "hist_gb": {
+      "name": "HistGradientBoostingRegressor",
+      "shap_tree_compatible": true,
+      "validation": {
+        "mae": 17.6041,
+        "rmse": 49.6643,
+        "wape_pct": 96.06,
+        "bias_pct": 4.98,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 104153.54
+      },
+      "test": {
+        "mae": 20.8578,
+        "rmse": 83.6403,
+        "wape_pct": 87.76,
+        "bias_pct": -17.29,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 104887.09
+      }
+    },
+    "random_forest": {
+      "name": "RandomForestRegressor",
+      "shap_tree_compatible": true,
+      "validation": {
+        "mae": 17.9126,
+        "rmse": 49.7681,
+        "wape_pct": 97.74,
+        "bias_pct": 9.88,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 109023.92
+      },
+      "test": {
+        "mae": 21.2108,
+        "rmse": 82.6425,
+        "wape_pct": 89.25,
+        "bias_pct": -9.53,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 114726.35
+      }
+    },
+    "ridge": {
+      "name": "RidgeRegression",
+      "shap_tree_compatible": false,
+      "validation": {
+        "mae": 18.3389,
+        "rmse": 48.0714,
+        "wape_pct": 100.07,
+        "bias_pct": 16.17,
+        "samples": 5414,
+        "actual_sum": 99217.0,
+        "pred_sum": 115262.07
+      },
+      "test": {
+        "mae": 26.573,
+        "rmse": 79.8492,
+        "wape_pct": 111.81,
+        "bias_pct": 26.08,
+        "samples": 5336,
+        "actual_sum": 126815.0,
+        "pred_sum": 159888.5
+      }
+    }
+  },
+  "per_store_test_metrics": [
+    {
+      "store": "United Kingdom",
+      "series_count": 40,
+      "samples": 1757,
+      "actual_units": 108240.0,
+      "model_mae": 46.566,
+      "model_rmse": 141.7165,
+      "model_wape_pct": 75.59,
+      "baseline_ma14_wape_pct": 77.89
+    },
+    {
+      "store": "France",
+      "series_count": 40,
+      "samples": 1268,
+      "actual_units": 8520.0,
+      "model_mae": 9.0568,
+      "model_rmse": 31.6198,
+      "model_wape_pct": 134.79,
+      "baseline_ma14_wape_pct": 133.45
+    },
+    {
+      "store": "EIRE",
+      "series_count": 40,
+      "samples": 1026,
+      "actual_units": 3826.0,
+      "model_mae": 7.0905,
+      "model_rmse": 17.5264,
+      "model_wape_pct": 190.14,
+      "baseline_ma14_wape_pct": 168.44
+    },
+    {
+      "store": "Germany",
+      "series_count": 40,
+      "samples": 1223,
+      "actual_units": 3411.0,
+      "model_mae": 5.7736,
+      "model_rmse": 10.0318,
+      "model_wape_pct": 207.01,
+      "baseline_ma14_wape_pct": 168.91
+    },
+    {
+      "store": "Netherlands",
+      "series_count": 6,
+      "samples": 62,
+      "actual_units": 2818.0,
+      "model_mae": 59.0394,
+      "model_rmse": 73.6386,
+      "model_wape_pct": 129.89,
+      "baseline_ma14_wape_pct": 127.82
+    }
+  ],
+  "global_shap_importance": [
+    {
+      "feature": "rolling_mean_28",
+      "label": "28-Day Baseline Daily Sales",
+      "mean_abs_shap": 14.2993
+    },
+    {
+      "feature": "branch_dow_mean",
+      "label": "Branch Historical Weekday Average",
+      "mean_abs_shap": 5.93
+    },
+    {
+      "feature": "day_of_week",
+      "label": "Day of Week",
+      "mean_abs_shap": 1.9811
+    },
+    {
+      "feature": "rolling_mean_14",
+      "label": "14-Day Average Daily Sales",
+      "mean_abs_shap": 1.8062
+    },
+    {
+      "feature": "nonzero_ratio_14",
+      "label": "Recent Active Sale Frequency (14d)",
+      "mean_abs_shap": 1.7152
+    },
+    {
+      "feature": "lag_2",
+      "label": "Sales 2 Days Ago",
+      "mean_abs_shap": 1.1707
+    },
+    {
+      "feature": "lag_14",
+      "label": "Same Weekday 2 Weeks Ago",
+      "mean_abs_shap": 1.1074
+    },
+    {
+      "feature": "lag_1",
+      "label": "Previous Day Sales",
+      "mean_abs_shap": 0.9222
+    },
+    {
+      "feature": "month",
+      "label": "Seasonal Month",
+      "mean_abs_shap": 0.896
+    },
+    {
+      "feature": "rolling_std_14",
+      "label": "14-Day Demand Volatility",
+      "mean_abs_shap": 0.8373
+    },
+    {
+      "feature": "lag_7",
+      "label": "Same Weekday Last Week",
+      "mean_abs_shap": 0.7578
+    },
+    {
+      "feature": "recent_trend_ratio",
+      "label": "Recent Sales Momentum (7d vs 28d)",
+      "mean_abs_shap": 0.5625
+    }
+  ],
+  "dataset": {
+    "dataset_name": "UCI Online Retail Dataset (ID #352)",
+    "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "doi": "10.24432/C5BW33",
+    "license": "CC BY 4.0",
+    "raw_file": "data\\raw\\Online Retail.xlsx",
+    "raw_zip_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "raw_record_count": 541909,
+    "cleaned_transaction_count": 527932,
+    "raw_columns": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "processed_file": "data\\processed\\daily_demand_panel.csv",
+    "processed_columns": [
+      "store",
+      "sku",
+      "date",
+      "quantity",
+      "unit_price"
+    ],
+    "processed_panel_rows": 32817,
+    "store_count": 5,
+    "stores": [
+      "EIRE",
+      "France",
+      "Germany",
+      "Netherlands",
+      "United Kingdom"
+    ],
+    "sku_count": 108,
+    "series_count": 166,
+    "date_min": "2010-12-01",
+    "date_max": "2011-12-09",
+    "preprocessing_steps": [
+      "Removed cancelled invoices (InvoiceNo starting with 'C').",
+      "Filtered out non-merchandise service codes (POST, D, DOT, M, BANK CHARGES, etc.) and non-positive Quantity or UnitPrice.",
+      "Aggregated clean invoice lines to daily (Country store proxy, StockCode, sale_date) unit quantities.",
+      "Selected top 5 active retail markets and up to 40 active SKUs per store (>=15 active sale days).",
+      "Expanded each series across its store's actual operating calendar (missing store-closed days are not treated as zero demand)."
+    ]
+  }
+}

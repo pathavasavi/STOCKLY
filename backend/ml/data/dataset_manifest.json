@@ -1,0 +1,49 @@
+{
+  "dataset_name": "UCI Online Retail Dataset (ID #352)",
+  "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+  "doi": "10.24432/C5BW33",
+  "license": "CC BY 4.0",
+  "raw_file": "data\\raw\\Online Retail.xlsx",
+  "raw_zip_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "raw_record_count": 541909,
+  "cleaned_transaction_count": 527932,
+  "raw_columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "processed_file": "data\\processed\\daily_demand_panel.csv",
+  "processed_columns": [
+    "store",
+    "sku",
+    "date",
+    "quantity",
+    "unit_price"
+  ],
+  "processed_panel_rows": 32817,
+  "store_count": 5,
+  "stores": [
+    "EIRE",
+    "France",
+    "Germany",
+    "Netherlands",
+    "United Kingdom"
+  ],
+  "sku_count": 108,
+  "series_count": 166,
+  "date_min": "2010-12-01",
+  "date_max": "2011-12-09",
+  "preprocessing_steps": [
+    "Removed cancelled invoices (InvoiceNo starting with 'C').",
+    "Filtered out non-merchandise service codes (POST, D, DOT, M, BANK CHARGES, etc.) and non-positive Quantity or UnitPrice.",
+    "Aggregated clean invoice lines to daily (Country store proxy, StockCode, sale_date) unit quantities.",
+    "Selected top 5 active retail markets and up to 40 active SKUs per store (>=15 active sale days).",
+    "Expanded each series across its store's actual operating calendar (missing store-closed days are not treated as zero demand)."
+  ]
+}

@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+env/
+backend/.venv/
+
+# Frontend build & caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# Environment & secrets (allow example templates only)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!**/.env.example
+
+# Python caches, test artifacts, logs & coverage
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+*.log
+logs/
+
+# Uploaded runtime files & local database dumps/files
+backend/uploads/
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large ML dataset archives / intermediate tables (reproducible via backend/ml/download_dataset.py)
+backend/ml/data/raw/*.zip
+backend/ml/data/raw/*.xlsx
+backend/ml/data/raw/*.csv
+backend/ml/data/processed/*.csv
+backend/ml/data/processed/*.parquet
+backend/ml/artifacts/workspace_*
